@@ -1,0 +1,27 @@
+.status-message {
+	display: grid;
+	gap: var(--space-1);
+	padding: var(--space-3) var(--space-4);
+	border-left: 4px solid;
+	border-radius: var(--radius-sm);
+	font-size: var(--text-sm);
+}
+
+@each $tone in "info", "success", "warning", "danger" {
+	.status-message[data-tone="#{$tone}"] {
+		background: var(--color-#{$tone}-soft);
+		border-color: var(--color-#{$tone});
+	}
+}
+
+.status-message__title {
+	font-size: var(--text-base);
+	font-weight: var(--weight-bold);
+}
+
+.status-message__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	margin-top: var(--space-2);
+}

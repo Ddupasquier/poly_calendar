@@ -1,37 +1,19 @@
 <script lang="ts">
-    import { onMount } from "svelte";
-    import { Card } from "mysvelte-ui";
-    import { helperTextStore as helperText } from "$lib/stores";
-    import { goto } from "$app/navigation";
+	import StatusMessage from "$lib/components/common/feedback/StatusMessage/StatusMessage.svelte";
+	import PageHeader from "$lib/components/common/view/PageHeader/PageHeader.svelte";
+	import type { PageProps } from "./$types";
 
-    export let data: ConfirmSignupPageData;
-    const { error, props, status, message, redirect } = data;
-
-    onMount(async () => {
-        if (redirect && status === 200) {
-            setTimeout(() => goto(redirect), 5000);
-        }
-    });
+	let { data }: PageProps = $props();
 </script>
 
-<div class="container">
-    <Card background={"var(--color-bg-2)"}>
-        <Card.Head style="text-align: center">Confirm Your Signup</Card.Head>
-        <Card.Content style="margin-bottom: 1rem">
-            <div class="confirmation-instructions">
-                {message}
-            </div>
-        </Card.Content>
-        {#if !!$helperText.message}
-            <div class="helper-text">
-                {$helperText.message}
-            </div>
-        {/if}
-    </Card>
-</div>
-
-<style>
-    .confirmation-instructions {
-        text-align: center;
-    }
-</style>
+<PageHeader title="Confirm your email" />
+{#if data.outcome.ok}
+	<StatusMessage tone="success" title="Your email is confirmed">
+		<a href="/calendar" data-sveltekit-reload>Go to your calendar</a>
+	</StatusMessage>
+{:else}
+	<StatusMessage tone="danger" title="Your email isn’t confirmed">
+		{data.outcome.message}
+		<a href="/login">Go to sign in</a>
+	</StatusMessage>
+{/if}

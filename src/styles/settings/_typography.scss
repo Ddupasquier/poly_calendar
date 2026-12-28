@@ -1,0 +1,20 @@
+// Font families and the type scale.
+$typography: (
+	"font-body": (
+		'"Avenir Next"',
+		'"Segoe UI"',
+		ui-sans-serif,
+		system-ui,
+		sans-serif,
+	),
+	"text-xs": 0.75rem,
+	"text-sm": 0.875rem,
+	"text-base": 1rem,
+	"text-lg": 1.125rem,
+	"text-xl": 1.375rem,
+	"text-2xl": 1.625rem,
+	"leading": 1.5,
+	"leading-tight": 1.25,
+	"weight-medium": 600,
+	"weight-bold": 700,
+);

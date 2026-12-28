@@ -1,14 +1,16 @@
-import type { PageLoad } from './$types';
-import { getUserProfile, getUserSettings } from '$lib/services';
+import { redirect } from "@sveltejs/kit";
+import { loadProfile, loadSettings } from "$lib/utils/profile/profileRecords";
+import type { PageLoad } from "./$types";
 
-export const load: PageLoad = async () => {
-    try {
-        const promises = [getUserProfile(), getUserSettings()];
-        const [userProfile, userSettings] = await Promise.all(promises);
-
-        return { userProfile, userSettings };
-    } catch (error) {
-        console.error('Error loading user data:', error);
-        return { userProfile: null, userSettings: null };
-    }
+export const load: PageLoad = async ({ parent }) => {
+	const { user } = await parent();
+	if (!user) redirect(307, "/login");
+	try {
+		// In this order: creating a missing profile also creates its settings.
+		const profile = await loadProfile(user);
+		const settings = await loadSettings(user.id);
+		return { user, profile, settings };
+	} catch {
+		return { user, profile: null, settings: null };
+	}
 };

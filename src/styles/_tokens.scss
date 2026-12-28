@@ -1,0 +1,30 @@
+// Emits every setting once as a CSS custom property: --color-*, --space-*...
+@use "sass:list";
+@use "sass:meta";
+@use "settings/colors";
+@use "settings/sizing";
+@use "settings/typography";
+
+@mixin emit($settings, $prefix: "") {
+	@each $name, $value in $settings {
+		@if meta.type-of($value) == "list" {
+			--#{$prefix}#{$name}: #{list.join($value, (), $separator: comma)};
+		} @else {
+			--#{$prefix}#{$name}: #{$value};
+		}
+	}
+}
+
+:root {
+	color-scheme: light;
+	@include emit(colors.$light, "color-");
+	@include emit(colors.$navigation, "color-");
+	@include emit(colors.$events, "color-event-");
+	@include emit(sizing.$sizing);
+	@include emit(typography.$typography);
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	@include emit(colors.$dark, "color-");
+}

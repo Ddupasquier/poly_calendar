@@ -1,0 +1,43 @@
+@use "../styles/breakpoints" as bp;
+
+.layout {
+	min-height: 100dvh;
+}
+
+.layout--with-navigation {
+	display: grid;
+	grid-template-columns: var(--navigation-width) minmax(0, 1fr);
+
+	@include bp.below(bp.$tablet) {
+		grid-template-rows: auto 1fr;
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.layout__skip {
+	position: absolute;
+	left: -999px;
+
+	&:focus {
+		top: var(--space-2);
+		left: var(--space-2);
+		z-index: 60;
+		padding: var(--space-2) var(--space-3);
+		background: var(--color-surface);
+	}
+}
+
+.layout__main {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-content: start;
+	gap: var(--space-4);
+	width: 100%;
+	max-width: var(--content-width);
+	padding: var(--space-5);
+	outline: none;
+
+	@include bp.below(bp.$mobile) {
+		padding: var(--space-4) var(--space-3);
+	}
+}

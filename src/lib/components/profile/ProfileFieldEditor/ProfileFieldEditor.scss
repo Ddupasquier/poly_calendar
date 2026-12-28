@@ -1,0 +1,35 @@
+.profile-field {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+	min-height: var(--control-size);
+}
+
+.profile-field__copy {
+	display: grid;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.profile-field__label {
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+}
+
+.profile-field__missing {
+	color: var(--color-muted);
+	font-style: italic;
+}
+
+.profile-field__form {
+	display: grid;
+	flex: 1;
+	gap: var(--space-2);
+	min-width: 0;
+}
+
+.profile-field__actions {
+	display: flex;
+	gap: var(--space-2);
+}

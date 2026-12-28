@@ -1,0 +1,65 @@
+@use "../../../../styles/breakpoints" as bp;
+
+.event-button {
+	display: grid;
+	width: 100%;
+	min-width: 0;
+	color: var(--color-ink);
+	background: color-mix(in srgb, var(--event-color) 22%, var(--color-surface));
+	border: 0;
+	border-left: 4px solid var(--event-color);
+	border-radius: var(--radius-sm);
+	line-height: var(--leading-tight);
+	text-align: left;
+	cursor: pointer;
+
+	&:hover {
+		background: color-mix(
+			in srgb,
+			var(--event-color) 38%,
+			var(--color-surface)
+		);
+	}
+
+	&[data-response="declined"] .event-button__title {
+		text-decoration: line-through;
+	}
+}
+
+.event-button--line {
+	min-height: 1.5rem;
+	padding: 0.125rem var(--space-1);
+	font-size: var(--text-xs);
+
+	@include bp.below(bp.$mobile) {
+		align-items: center;
+		min-height: var(--control-size);
+		padding: 0 var(--space-3);
+		font-size: var(--text-sm);
+	}
+
+	.event-button__title {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}
+
+.event-button--card {
+	gap: var(--space-1);
+	min-height: var(--control-size);
+	padding: var(--space-2) var(--space-3);
+	font-size: var(--text-sm);
+}
+
+.event-button__title {
+	min-width: 0;
+	font-weight: var(--weight-medium);
+	overflow-wrap: anywhere;
+}
+
+.event-button__time,
+.event-button__detail {
+	font-size: var(--text-xs);
+	overflow-wrap: anywhere;
+}

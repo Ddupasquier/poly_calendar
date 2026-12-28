@@ -1,0 +1,17 @@
+.login-page {
+	display: grid;
+	gap: var(--space-5);
+	width: min(100%, var(--form-width));
+	margin: var(--space-6) auto;
+}
+
+.login-page__intro {
+	color: var(--color-muted);
+	text-align: center;
+}
+
+.login-page__name {
+	color: var(--color-brand);
+	font-size: var(--text-2xl);
+	font-weight: var(--weight-bold);
+}

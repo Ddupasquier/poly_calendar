@@ -1,0 +1,43 @@
+@use "../../../../styles/breakpoints" as bp;
+
+.week-view {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: var(--space-2);
+	padding: 0;
+	margin: 0;
+	list-style: none;
+
+	@include bp.below(bp.$tablet) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.week-view__day {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	min-height: 14rem;
+	padding: var(--space-2);
+	background: var(--color-surface);
+	border: var(--border-width) solid var(--color-line-soft);
+	border-top-width: 3px;
+	border-radius: var(--radius-sm);
+
+	@include bp.below(bp.$tablet) {
+		min-height: 0;
+	}
+}
+
+.week-view__day--today {
+	border-top-color: var(--color-accent);
+}
+
+.week-view__date {
+	font-size: var(--text-sm);
+}
+
+.week-view__empty {
+	color: var(--color-muted);
+	font-size: var(--text-xs);
+}

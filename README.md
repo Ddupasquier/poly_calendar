@@ -1,38 +1,48 @@
-# create-svelte
+# The Poly Calendar
 
-Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/master/packages/create-svelte).
+See every Google calendar you share in one place, by month, week, day or agenda. It is for people who keep plans with several partners, each on their own calendar.
 
-## Creating a project
+The app only reads Google Calendar. It never adds, changes or deletes an event.
 
-If you're seeing this, you've probably already done this step. Congrats!
+## What works today
 
-```bash
-# create a new project in the current directory
-npm create svelte@latest
+- Sign in with an email and password, or with Google.
+- Browse events by month, week, day or agenda, filter them, and choose which calendars show.
+- Edit your profile and turn on dark mode.
 
-# create a new project in my-app
-npm create svelte@latest my-app
-```
+Partners and Albums are placeholders. The sharing and notification settings are saved, but nothing uses them yet.
 
-## Developing
+## Run it
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+You need [Node.js](https://nodejs.org) 24 and a [Supabase](https://supabase.com) project with this app's `users` and `settings` tables. The table definitions are not in this repository yet; [database.types.ts](src/lib/types/database.types.ts) lists the columns the app expects.
 
-```bash
-npm run dev
+1. Copy `.env.example` to `.env` and fill in the project's URL and public key.
+2. Install and start:
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
+   ```sh
+   npm install
+   npm run dev
+   ```
 
-## Building
+3. Open the address it prints and create an account.
 
-To create a production version of your app:
+To show Google events, turn on the Google provider in Supabase, enable the Google Calendar API for the same Google project, and add `<your address>/profile` to the redirect addresses Supabase allows.
 
-```bash
-npm run build
-```
+Google's permission lasts about an hour. After that the calendar asks you to reconnect.
 
-You can preview the production build with `npm run preview`.
+## Check a change
 
-> To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
+| Command                | What it checks                         |
+| ---------------------- | -------------------------------------- |
+| `npm run check`        | Types and Svelte warnings              |
+| `npm run lint`         | Script and style rules                 |
+| `npm run format:check` | Formatting (`npm run format` fixes it) |
+| `npm test`             | Dates, Google Calendar and messages    |
+| `npm run build`        | The production build                   |
+
+The build uses SvelteKit's automatic adapter, so choose a host's adapter before deploying somewhere it doesn't recognise.
+
+## More
+
+- [Project structure](docs/development/project-structure.md): where things live and where new code goes
+- [Style guide](docs/development/style-guide.md): components, styles, wording and accessibility

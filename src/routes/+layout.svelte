@@ -1,70 +1,45 @@
 <script lang="ts">
-	import "$lib/styles/index-styles.scss";
-	import { Common, Layout } from "$lib/components";
-	import { onMount } from "svelte";
-	import { siteName } from "../lib/constants";
+	import "../styles/app.scss";
 	import { goto } from "$app/navigation";
-	import { page } from "$app/stores";
+	import { page } from "$app/state";
+	import AppNavigation from "$lib/components/app/AppNavigation/AppNavigation.svelte";
+	import ToastRegion from "$lib/components/app/ToastRegion/ToastRegion.svelte";
+	import { PUBLIC_PATHS } from "$lib/config/navigation";
+	import { SITE_DESCRIPTION, SITE_NAME } from "$lib/config/site";
+	import { signOut } from "$lib/utils/auth/authentication";
+	import { applySavedTheme } from "$lib/utils/theme/theme";
+	import type { LayoutProps } from "./$types";
 
-	$: currentPath = $page.url.pathname;
+	let { data, children }: LayoutProps = $props();
 
-	export let data: AppLayoutData;
-	const { status, redirect, props } = data;
+	const showNavigation = $derived(
+		data.user !== null && !PUBLIC_PATHS.includes(page.url.pathname),
+	);
 
-	onMount(async () => {
-		if (redirect && currentPath !== "/confirm-signup") goto(redirect);
+	applySavedTheme();
 
-		// initializeAuthListener();
-	});
+	async function leave() {
+		await signOut();
+		await goto("/login", { invalidateAll: true });
+	}
 </script>
 
 <svelte:head>
-	<title>{siteName}</title>
-	<meta name="description" content="Yada yada, calendar sharing app" />
-	<meta name="og:title" content={siteName} />
-	<!-- <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@sveltejs" />
-    <meta name="twitter:title" content="{siteName}" />
-    <meta name="twitter:description" content="A SvelteKit app" />
-    <meta name="twitter:image" content="/twitter-image.png" /> -->
-	<!-- <meta name="og:description" content="A SvelteKit app" />
-	<meta name="og:image" content="/og-image.png" />
-	<meta name="og:url" content="https://svelte.dev" />
-	<link rel="icon" type="image/png" href="/favicon.png" /> -->
+	<title>{SITE_NAME}</title>
+	<meta name="description" content={SITE_DESCRIPTION} />
 </svelte:head>
 
-<div class="app">
-	<Layout.Logo />
-	<Layout.Nav />
-
-	<main>
-		<slot />
+<div class={["layout", showNavigation && "layout--with-navigation"]}>
+	{#if showNavigation}
+		<a class="layout__skip" href="#main">Skip to content</a>
+		<AppNavigation currentPath={page.url.pathname} onsignout={leave} />
+	{/if}
+	<main id="main" class="layout__main" tabindex="-1">
+		{@render children()}
 	</main>
-
-	<!-- <footer>
-		<p>
-			visit <a href="https://kit.svelte.dev">kit.svelte.dev</a> to learn SvelteKit
-		</p>
-	</footer> -->
 </div>
+<ToastRegion />
 
-<Common.Toast />
-
-<style>
-	.app {
-		display: flex;
-		flex-direction: column;
-		min-height: 100vh;
-	}
-
-	main {
-		flex: 1;
-		display: flex;
-		flex-direction: column;
-		padding: 1rem;
-		width: 100%;
-		max-width: 60rem;
-		margin: 0 auto;
-		box-sizing: border-box;
-	}
+<style lang="scss">
+	@use "./layout.scss";
 </style>

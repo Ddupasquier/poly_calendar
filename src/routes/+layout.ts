@@ -1,36 +1,13 @@
-import { fetchCurrentUser } from '$lib/services';
-import { setCurrentUserProviders } from '$lib/stores';
-import { supabase } from '$lib/supabase';
-import type { PageLoad } from './$types';
+import { redirect } from "@sveltejs/kit";
+import { PUBLIC_PATHS } from "$lib/config/navigation";
+import { getSignedInUser } from "$lib/utils/auth/authentication";
+import type { LayoutLoad } from "./$types";
 
-export const load: PageLoad = async (): Promise<AppLayoutData> => {
-    const currentUser = await fetchCurrentUser();
-    const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+// The sign-in session lives in the browser, so every page renders there.
+export const ssr = false;
 
-    if (!sessionError && sessionData?.session?.user?.app_metadata?.providers) {
-        const providers = sessionData.session.user.app_metadata.providers;
-
-        setCurrentUserProviders(providers);
-    }
-
-    if (currentUser) {
-        return {
-            status: 200,
-            message: 'You are logged in',
-            error: false,
-            props: {
-                currentUser
-            },
-        }
-    } else {
-        return {
-            status: 302,
-            redirect: '/login',
-            message: 'You must be logged in to view this page',
-            error: true,
-            props: {
-                currentUser
-            }
-        }
-    }
+export const load: LayoutLoad = async ({ url }) => {
+	const user = await getSignedInUser();
+	if (!user && !PUBLIC_PATHS.includes(url.pathname)) redirect(307, "/login");
+	return { user };
 };

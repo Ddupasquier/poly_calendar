@@ -1,0 +1,8 @@
+.svelte-kit/
+.vercel/
+build/
+node_modules/
+package-lock.json
+src/lib/types/database.types.ts
+supabase/
+*.code-workspace

@@ -1,0 +1,112 @@
+@use "../../../../styles/breakpoints" as bp;
+
+.app-navigation {
+	--color-focus: var(--color-accent);
+
+	position: sticky;
+	top: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-5);
+	height: 100dvh;
+	padding: var(--space-4) var(--space-2);
+	overflow-y: auto;
+	color: var(--color-nav-ink);
+	background: var(--color-nav);
+
+	@include bp.below(bp.$tablet) {
+		position: static;
+		gap: var(--space-2);
+		height: auto;
+		padding: var(--space-2);
+	}
+}
+
+.app-navigation__top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+}
+
+.app-navigation__brand {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--control-size);
+	padding: 0 var(--space-3);
+	color: inherit;
+	font-size: var(--text-lg);
+	font-weight: var(--weight-bold);
+	line-height: var(--leading-tight);
+	text-decoration: none;
+}
+
+.app-navigation__menu {
+	display: none;
+	min-height: var(--control-size);
+	padding: 0 var(--space-4);
+	color: inherit;
+	background: transparent;
+	border: var(--border-width) solid var(--color-nav-line);
+	border-radius: var(--radius-sm);
+	cursor: pointer;
+
+	@include bp.below(bp.$tablet) {
+		display: block;
+	}
+}
+
+.app-navigation__links {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--space-1);
+
+	@include bp.below(bp.$tablet) {
+		display: none;
+	}
+}
+
+.app-navigation__links--open {
+	@include bp.below(bp.$tablet) {
+		display: flex;
+	}
+}
+
+.app-navigation__list {
+	display: grid;
+	gap: var(--space-1);
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.app-navigation__link {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	min-height: var(--control-size);
+	padding: 0 var(--space-3);
+	color: inherit;
+	background: transparent;
+	border: 0;
+	border-left: 3px solid transparent;
+	border-radius: var(--radius-sm);
+	font-weight: var(--weight-medium);
+	text-decoration: none;
+	cursor: pointer;
+
+	&:hover {
+		background: var(--color-nav-hover);
+	}
+
+	&[aria-current="page"] {
+		background: var(--color-nav-current);
+		border-left-color: var(--color-accent);
+	}
+}
+
+.app-navigation__sign-out {
+	margin-top: auto;
+	color: var(--color-nav-muted);
+}

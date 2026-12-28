@@ -1,0 +1,10 @@
+// Responsive cutoffs. Media queries cannot read custom properties, so these
+// stay Sass variables. Use: @include bp.below(bp.$tablet) { ... }
+$mobile: 40rem;
+$tablet: 60rem;
+
+@mixin below($width) {
+	@media (max-width: #{$width - 0.01rem}) {
+		@content;
+	}
+}

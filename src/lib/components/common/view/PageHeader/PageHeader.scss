@@ -1,0 +1,26 @@
+.page-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+}
+
+.page-header__copy {
+	min-width: 0;
+}
+
+.page-header__title {
+	font-size: var(--text-2xl);
+}
+
+.page-header__subtitle {
+	margin-top: var(--space-1);
+	color: var(--color-muted);
+}
+
+.page-header__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+}

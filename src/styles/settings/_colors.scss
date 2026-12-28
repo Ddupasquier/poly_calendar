@@ -1,0 +1,82 @@
+// The palette: terracotta and jade on warm neutrals. Change a value here and
+// every component that uses the matching token updates. Each role has a light
+// and a dark value; components use the role and never branch by theme.
+$light: (
+	"page": #f6f4f1,
+	"surface": #fffdfb,
+	"surface-muted": #ece8e3,
+	"ink": #22262a,
+	"muted": #5a5f66,
+	"line": #cfc9c1,
+	"line-soft": #e2ddd6,
+	"accent": #e27c60,
+	"accent-hover": #e98f76,
+	"accent-soft": #fbe7e0,
+	"accent-ink": #9a3d23,
+	"on-accent": #22262a,
+	"brand": #0f6b59,
+	"brand-soft": #dcf1ec,
+	"focus": #0f6b59,
+	"success": #2f6b45,
+	"success-soft": #e3f1e7,
+	"warning": #7a4b00,
+	"warning-soft": #fbeed2,
+	"danger": #9b2c2c,
+	"danger-soft": #f8e1e1,
+	"info": #2b5c7a,
+	"info-soft": #e1eef6,
+	"backdrop": rgba(16, 32, 29, 0.5),
+);
+
+$dark: (
+	"page": #15191b,
+	"surface": #1e2426,
+	"surface-muted": #2a3235,
+	"ink": #eceae6,
+	"muted": #aeb4b6,
+	"line": #4a5458,
+	"line-soft": #333c3f,
+	"accent": #e27c60,
+	"accent-hover": #e98f76,
+	"accent-soft": #4a2a21,
+	"accent-ink": #f2a48e,
+	"on-accent": #22262a,
+	"brand": #5cc9b2,
+	"brand-soft": #173f37,
+	"focus": #5cc9b2,
+	"success": #86cfa0,
+	"success-soft": #1d3a28,
+	"warning": #f0c274,
+	"warning-soft": #43320f,
+	"danger": #f0a3a3,
+	"danger-soft": #4a2222,
+	"info": #93c7e6,
+	"info-soft": #1c3646,
+	"backdrop": rgba(0, 0, 0, 0.6),
+);
+
+// The navigation keeps one dark jade look in both themes.
+$navigation: (
+	"nav": #12382f,
+	"nav-current": #1d5447,
+	"nav-ink": #e4f1ed,
+	"nav-muted": #b2cfc7,
+	"nav-line": rgba(255, 255, 255, 0.14),
+	"nav-hover": rgba(255, 255, 255, 0.08),
+);
+
+// Google Calendar's own event colors, named as Google names them.
+$events: (
+	"lavender": #a4bdfc,
+	"sage": #7ae7bf,
+	"grape": #dbadff,
+	"flamingo": #ff887c,
+	"banana": #fbd75b,
+	"tangerine": #ffb878,
+	"peacock": #46d6db,
+	"graphite": #a8a8a8,
+	"blueberry": #5484ed,
+	"basil": #51b749,
+	"tomato": #dc2127,
+	"default": #16a286,
+);
