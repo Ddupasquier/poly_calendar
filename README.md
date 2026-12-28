@@ -14,7 +14,7 @@ Partners and Albums are placeholders. The sharing and notification settings are 
 
 ## Run it
 
-You need [Node.js](https://nodejs.org) 24 and a [Supabase](https://supabase.com) project with this app's `users` and `settings` tables. The table definitions are not in this repository yet; [database.types.ts](src/lib/types/database.types.ts) lists the columns the app expects.
+You need [Node.js](https://nodejs.org) 24 and a [Supabase](https://supabase.com) project with this app's `users` and `settings` tables. The migrations in `supabase/migrations` only adjust those tables, so a new project needs the tables created first; [database.types.ts](src/lib/types/database.types.ts) lists the columns the app expects.
 
 1. Copy `.env.example` to `.env` and fill in the project's URL and public key.
 2. Install and start:
@@ -46,3 +46,5 @@ The build uses SvelteKit's automatic adapter, so choose a host's adapter before 
 
 - [Project structure](docs/development/project-structure.md): where things live and where new code goes
 - [Style guide](docs/development/style-guide.md): components, styles, wording and accessibility
+
+Made by ModernCraft LLC, Oregon.

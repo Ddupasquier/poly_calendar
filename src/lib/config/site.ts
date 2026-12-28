@@ -6,3 +6,5 @@ export const SITE_DESCRIPTION =
 export function pageTitle(page: string): string {
 	return `${page} · ${SITE_NAME}`;
 }
+
+export const SITE_CREDIT = "Made by ModernCraft LLC, Oregon.";
