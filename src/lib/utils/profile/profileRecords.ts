@@ -19,8 +19,8 @@ export type SettingColumn =
 	| "google_calendar_integration";
 
 /**
- * The person's profile, created on first use. The database only adds one when
- * an email is confirmed, which never happens for someone who starts with Google.
+ * The person's profile, created on first use because nothing in the database
+ * adds one when an account is made.
  */
 export async function loadProfile(user: User): Promise<UserProfile | null> {
 	const { data, error } = await supabase
